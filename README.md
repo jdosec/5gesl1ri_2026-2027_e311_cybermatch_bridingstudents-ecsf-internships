@@ -1,148 +1,154 @@
-# CyberMatch : matching déterministe profils ↔ offres en cybersécurité
+# CyberMatch
 
-Outil web (HTML, CSS, JavaScript, sans serveur ni base de données) qui compare des **candidats** et des **offres d'emploi** en cybersécurité, à partir des référentiels officiels **ENISA ECSF** (Europe) et **NIST NICE** (États-Unis).
-Le profil d'un candidat est déduit de **preuves vérifiables** : ses certifications GIAC et ses diplômes. Le calcul est **déterministe** : aucune IA dans l'évaluation, même entrée = même résultat, et chaque score renvoie à une preuve précise.
+Outil web (HTML/CSS/JS, sans serveur ni base de données) qui **met en relation candidats et offres d'emploi en cybersécurité** à partir des référentiels **ENISA ECSF** et **NIST NICE**.
 
-**Démo en ligne : https://cybermatch-me5z.onrender.com/** (hébergement gratuit : le premier chargement peut prendre environ une minute).
+Le profil d'un candidat est déduit de **preuves vérifiables** (certifications GIAC, diplômes). Le scoring est **déterministe** : même entrée = même résultat, chaque score renvoie à une preuve précise. Aucune IA.
 
-Ce dépôt contient la version fournie par le professeur et notre version améliorée.
+**Démo :** [https://cybermatch-me5z.onrender.com/](https://cybermatch-me5z.onrender.com/) — hébergement gratuit, le premier chargement peut prendre environ une minute.
+
+Le dépôt contient la version du professeur (V1) et notre version améliorée (V2).
 
 ---
 
-## Structure
+## Structure du projet
 
-```
-.
-├── CyberProfilV1/   Version fournie par le prof (générée avec Gemini), non modifiée
-├── CyberProfilV2/   Notre version : c'est celle-ci qu'on présente
-│   ├── index.html       Structure des pages
-│   ├── css/styles.css   Styles (bloc « V2 LAYOUT » en fin de fichier)
-│   ├── js/engine.js     Moteur de scoring (aucune dépendance au navigateur, testable avec Node)
-│   ├── js/app.js        Interface : affichage, interactions, éditeur d'offres
-│   ├── data/            Référentiels ECSF/NICE, catalogue GIAC, diplômes, candidats et offres de démo
-│   ├── test_v2.js       Tests du moteur V2
-│   └── test_engine.js   Test d'origine du prof
-└── docs/
-    ├── guide-groupe.md  À lire en premier (5 min) : l'essentiel, scoring V1 / V2
-    └── concept.md       Version détaillée : ECSF, NICE, et fonctionnement complet du scoring
-candidats.txt        15 vrais titulaires GIAC hors démo, avec les résultats attendus
+```text
+├── CyberProfilV1/              Version du professeur (non modifiée)
+├── CyberProfilV2/              Notre version (celle présentée)
+│   ├── index.html
+│   ├── css/
+│   │   └── styles.css
+│   ├── js/
+│   │   ├── engine.js           Moteur de scoring (testable avec Node.js)
+│   │   └── app.js              Interface
+│   ├── data/                   Référentiels ECSF/NICE, catalogue GIAC,
+│   │                           diplômes et profils de démonstration
+│   ├── test_v2.js              Tests du moteur V2
+│   └── test_engine.js          Test d'origine
+├── docs/
+│   ├── guide-groupe.md         Guide du groupe (à lire en premier, 5 min)
+│   └── concept.md              Détail complet du scoring
+└── candidats.txt               15 titulaires GIAC avec résultats attendus
 ```
 
 ---
 
 ## Lancer le projet
 
-Aucune installation : il faut seulement Python 3 (pour servir les fichiers) et un navigateur.
+Prérequis : **Python 3** et un navigateur web.
 
-**Notre version (V2)** → http://localhost:8777
-```bash
-cd CyberProfilV2 && python3 server.py
-```
-`server.py` (bibliothèque standard Python, rien à installer) sert le site et relaie les pages de giac.org. C'est nécessaire pour la recherche de candidats en ligne, car giac.org interdit au navigateur de lire ses pages directement (pas d'en-tête CORS). Avec `python3 -m http.server`, tout marche sauf cette recherche, qui passe alors par des proxies publics non garantis.
+### V2 — version améliorée
 
-**Version du prof (V1)** → http://localhost:8778
-```bash
-cd CyberProfilV1 && python3 -m http.server 8778
-```
+Depuis la racine du dépôt :
 
-Les deux peuvent tourner en même temps. `Ctrl+C` arrête un serveur.
-La version du prof affiche « Could not load profile » au démarrage : c'est un bug d'origine (voir plus bas), pas un problème d'installation.
-
-### Deploy on Render
-
-Version en ligne : https://cybermatch-me5z.onrender.com/
-
-L'appli est un **Web Service** Python (pas un Static Site : le relais vers giac.org a besoin d'un serveur). Pas de framework : `server.py` suffit. Le fichier `render.yaml` à la racine décrit le service.
-
-1. Sur https://dashboard.render.com : **New → Blueprint**, choisir ce dépôt. Render lit `render.yaml` (service `cybermatch`, runtime Python, `rootDir: CyberProfilV2`, pas de build, `python3 server.py`, plan free, health check `/health`).
-2. Valider : le premier déploiement prend 1 à 2 minutes, puis l'URL `https://cybermatch-xxxx.onrender.com` s'affiche.
-3. Chaque push sur `main` redéploie automatiquement.
-
-Sans Blueprint : **New → Web Service**, même dépôt, *Root Directory* `CyberProfilV2`, *Build Command* vide, *Start Command* `python3 server.py`, *Health Check Path* `/health`.
-
-À savoir :
-- **Offre gratuite : le service s'endort après 15 minutes sans visite** et met environ une minute à se réveiller. **Ouvrir le site quelques minutes avant la démo.**
-- Le serveur lit le port dans la variable `PORT` fournie par Render (8777 en local) et n'écrit rien sur le disque. Les candidats et offres créés dans l'appli vivent dans la mémoire du navigateur : ils disparaissent au rechargement de la page, en local comme sur Render.
-- Si giac.org refuse les requêtes venant de Render, la recherche en ligne affiche un message clair ; les candidats de démo et « + New candidate » continuent de fonctionner.
-- Test local du mode Render : `PORT=10000 python3 server.py`.
-
-**Tests du moteur** (Node.js requis) :
 ```bash
 cd CyberProfilV2
-node test_v2.js       # 18 vérifications, doit finir par "All V2 checks passed"
-node test_engine.js   # test d'origine du prof
+python3 server.py
+```
+
+Ouvrir ensuite [http://localhost:8777](http://localhost:8777).
+
+`server.py` sert le site et relaie les pages de `giac.org`. Ce relais est nécessaire pour la recherche en ligne, car `giac.org` bloque la lecture directe depuis le navigateur.
+
+Avec `python3 -m http.server`, le reste de l'application fonctionne, mais pas cette recherche en ligne.
+
+### V1 — version originale
+
+Dans un autre terminal, depuis la racine du dépôt :
+
+```bash
+cd CyberProfilV1
+python3 -m http.server 8778
+```
+
+Ouvrir ensuite [http://localhost:8778](http://localhost:8778).
+
+Les deux versions peuvent fonctionner en même temps. Pour arrêter un serveur, utiliser `Ctrl+C`.
+
+> **Remarque :** la V1 affiche « Could not load profile » au démarrage. Il s'agit d'un bug d'origine, pas d'un problème d'installation.
+
+### Lancer les tests du moteur
+
+Prérequis : Node.js.
+
+```bash
+cd CyberProfilV2
+node test_v2.js       # 18 vérifications
+node test_engine.js   # test d'origine du professeur
+```
+
+---
+
+## Déploiement sur Render
+
+- L'offre gratuite met le service en veille après 15 minutes d'inactivité. Le réveil peut prendre environ une minute. Pour une démonstration, ouvrir le site quelques minutes à l'avance.
+- Le port est fourni par la variable d'environnement `PORT`.
+- Rien n'est écrit sur le disque. Les candidats et les offres créés sont conservés dans la mémoire du navigateur et disparaissent au rechargement.
+- Si `giac.org` refuse les requêtes provenant de Render, la recherche en ligne affiche un message explicite. Les profils de démonstration et la création de candidats restent utilisables.
+- Pour tester localement le fonctionnement avec une variable `PORT` :
+
+```bash
+cd CyberProfilV2
+PORT=10000 python3 server.py
 ```
 
 ---
 
 ## Utiliser l'application
 
-La barre latérale suit le parcours **1 Candidate → 2 Job offer → 3 Match → 4 Ranking**. En haut de chaque page, une barre montre toujours le candidat actif, l'offre active et leur score.
+La barre latérale suit le parcours :
 
-| Page | Ce qu'on y fait |
+**1. Candidate → 2. Job offer → 3. Match → 4. Ranking**
+
+En haut de l'interface, une barre rappelle toujours le candidat actif, l'offre active et leur score.
+
+| Page | Fonctionnement |
 |---|---|
-| **1. Candidate** | Le profil seul, sans l'offre. Charger un candidat (numéro GIAC ou un des 6 profils de démo) ou en **créer un** (nom ou numéro GIAC → bouton *New candidate*), activer/désactiver ses certifications, cocher ses diplômes, conditions (bloc replié). Rôles ECSF et NICE en barres, et jusqu'à **100 compétences LinkedIn** prouvées par ses documents, à copier-coller. |
-| **2. Job offer** | Choisir une offre (12 exemples) ou en créer une avec **+ New offer** : titre, type de contrat, rôle ECSF. Les exigences sont pré-remplies avec les phrases officielles du rôle. Ensuite : 1. le poste, 2. les exigences (min / desired / importance ; Max et Time % sur demande), 3. les conditions, et les détails informatifs repliés. Le score se met à jour en direct. |
-| **3. Match** | Verdict, décomposition du score, détail de chaque exigence avec sa preuve, conditions bloquantes, plan de formation (quelle certification GIAC ferait le plus monter le score). |
-| **4. Ranking** | Tous les candidats contre toutes les offres. Cliquer une case ouvre ce couple dans Match. |
+| **1. Candidate** | Consulter un profil, charger un candidat (numéro GIAC ou profil de démonstration) ou en créer un. Activer ses certifications, cocher ses diplômes et renseigner ses conditions. Les rôles ECSF/NICE sont affichés sous forme de barres. Jusqu'à 100 compétences LinkedIn prouvées peuvent être générées et copiées. |
+| **2. Job offer** | Choisir une offre d'exemple ou en créer une : titre, contrat et rôle ECSF. Les exigences sont préremplies avec les phrases officielles du rôle. Pour chaque exigence, régler le niveau (min./desired) et l'importance. Le score est mis à jour en direct. |
+| **3. Match** | Consulter le verdict et la décomposition du score. Chaque exigence affiche le détail de son évaluation et les preuves associées. Les conditions bloquantes sont affichées séparément. Un plan de formation indique quelle certification GIAC pourrait le plus augmenter le score. |
+| **4. Ranking** | Comparer tous les candidats à toutes les offres. Cliquer sur une cellule ouvre le couple candidat/offre correspondant dans la page Match. |
 
-**Démo rapide (2 minutes) :** Ranking → cliquer **Alice Chen × Senior Cyber Incident Responder** → lire le verdict (59 %) → ouvrir une exigence → regarder les conditions → bouton **Simulate** du plan de formation (59 → 83 %) → page Job offer, monter un « Min » : le score baisse en direct.
+### Démonstration rapide (environ 2 minutes)
+
+1. Ouvrir **Ranking**.
+2. Sélectionner **Alice Chen × Senior Cyber Incident Responder**.
+3. Observer le verdict (59 %).
+4. Ouvrir une exigence pour consulter les preuves et les conditions.
+5. Utiliser **Simulate** dans le plan de formation pour observer la progression simulée du score (59 → 83 %).
+6. Ouvrir **Job offer** et augmenter le niveau d'une exigence (« Min ») : le score diminue en direct.
 
 ---
 
-## Ce qui change entre la version du prof (V1) et la nôtre (V2)
+## V1 → V2 : changements apportés
 
-### Bugs de la V1 corrigés
+### Bugs corrigés
+
 | Problème dans la V1 | Conséquence |
 |---|---|
-| Le code lisait `SAMPLE_PRACTITIONERS` alors que les données s'appellent `PRACTITIONERS_DATA`. | Aucun profil ne se chargeait : page vide au démarrage. |
-| Le match cherchait chaque exigence par ses 20 premiers caractères et, faute de résultat, prenait sans prévenir le 1er item du rôle. | Scores de match faux : sur l'offre « Incident Responder », le profil Cloud battait le spécialiste DFIR. |
-| L'éditeur d'offres n'enregistrait aucune modification. | Changer un seuil, une importance ou un rôle n'avait aucun effet. |
-| 4 identifiants de rôles ECSF sur 12 différaient selon les fichiers (dont la coquille officielle ENISA `@incident-reponder`). | Synchronisation ECSF ↔ NICE et rôle cible cassés pour ces 4 rôles. |
-| Le thésaurus de synonymes cyber était chargé mais jamais utilisé. | Synonymes du métier ignorés. |
-| L'export JSON du profil contenait des valeurs codées en dur (score 1200, « 3 ans d'expérience » pour tous). | Export non fiable. |
+| Mauvais nom de variable (`SAMPLE_PRACTITIONERS` au lieu de `PRACTITIONERS_DATA`) | Aucun profil ne se chargeait. |
+| Exigences recherchées à partir de leurs 20 premiers caractères, avec sélection du premier élément du rôle en cas d'échec | Scores incorrects : le profil Cloud pouvait dépasser le spécialiste DFIR pour le rôle « Incident Responder ». |
+| L'éditeur d'offres n'enregistrait pas les modifications | Modifier un seuil ou un rôle n'avait aucun effet. |
+| Quatre identifiants de rôles ECSF incohérents entre les fichiers | Synchronisation ECSF ↔ NICE cassée. |
+| Thésaurus de synonymes chargé, mais inutilisé | Les synonymes du métier étaient ignorés. |
+| Export JSON avec des valeurs codées en dur | Export non fiable. |
 
-### Nouveau scoring
-En V1, deux mots courants suffisaient à valider un énoncé du référentiel : tous les candidats obtenaient 87 à 91 %, quel que soit leur métier.
-En V2 (modèle « evidence »), un énoncé est noté **largeur × profondeur** :
-- **largeur** : part des mots de l'énoncé retrouvés, les mots rares pesant plus que les mots courants (IDF) ;
-- **profondeur** : nombre de certifications **différentes** qui confirment l'énoncé.
+### Nouveau système de scoring
+
+En V1, deux mots courants pouvaient suffire à valider un énoncé. Les candidats obtenaient alors tous des scores très proches (87–91 %).
+
+En V2, le modèle **« evidence »** évalue un énoncé selon deux dimensions :
+
+- **Largeur :** part des mots de l'énoncé retrouvés dans les preuves, avec un poids plus important accordé aux mots rares (IDF).
+- **Profondeur :** nombre de certifications différentes qui confirment les éléments de l'énoncé.
+
+Exemples de résultats :
 
 | Exemple | V1 | V2 |
 |---|---|---|
-| Rôle n°1 de Marcus Vance (spécialiste DFIR) | Auditor | Incident Responder |
+| Rôle n°1 de Marcus Vance (DFIR) | Auditor | Incident Responder |
 | Rôle n°1 d'Alice Chen (pentester) | Auditor | Penetration Tester |
-| Meilleur candidat pour l'offre « Incident Responder » | Profil Cloud (41 %) | Marcus, DFIR (92 %) |
+| Meilleur candidat pour « Incident Responder » | Profil Cloud (41 %) | Marcus, DFIR (92 %) |
 
-Le détail du calcul est dans `docs/concept.md`, section 6. Les anciens modèles restent disponibles dans *Scoring parameters*.
+Le détail est disponible dans `docs/concept.md`, section 6. Les anciens modèles restent disponibles dans **Scoring parameters**.
 
-### Nouvelles fonctions
-- **Classement** de tous les candidats contre toutes les offres (page Ranking).
-- **Conditions éliminatoires** (permis, habilitation, expérience, langues), vérifiées à part du score.
-- **Plan de formation** : le moteur teste chaque certification GIAC et propose celle qui comble le mieux les écarts, avec un bouton pour la simuler.
-- **Décomposition visuelle du score** et preuve détaillée de chaque exigence.
-- **Recherche de candidats réels** par nom ou numéro GIAC (via `server.py`), ou création d'un candidat vide à compléter à la main. Les candidats ajoutés apparaissent dans le classement et peuvent être retirés (×). Une liste de vrais profils GIAC pour tester est dans `candidats.txt`.
-- **Éditeur d'offres complet** : ajout et suppression d'exigences, contrôle du total de temps.
-- **Nouvelle disposition** : navigation en parcours, barre candidat / offre toujours visible.
-- **Page Candidate centrée sur le profil** (retour du prof) : rôles ECSF et NICE en barres, plus aucune information d'offre.
-- **Compétences LinkedIn** : jusqu'à 100 par candidat (la limite LinkedIn), prouvées par ses certifications et diplômes, du plus spécifique au plus générique, bouton *Copy for LinkedIn* (`data/skills.json`, construit par `tools/build_skills.js`).
-- **Rapport PDF** A4 (profil ou match) à la place de l'impression de l'écran ; l'export HTML est retiré. L'export JSON contient les compétences ; un JSON importé rejoint les listes et le classement.
-- **Offres** : écran simplifié, création d'offre en 3 choix, 8 offres d'exemple en plus des 4 du prof (`data/extra_quests.js` : exigences = phrases officielles ECSF du rôle ; employeurs et conditions fictifs).
-- **Vitesse** : le résultat « phrase × certification » est mémorisé. Premier chargement du gros profil environ 2 fois plus rapide, et les recalculs suivants (cocher un diplôme, changer de candidat, plan de formation, classement) passent de plusieurs secondes à moins d'une demi-seconde. Indicateur de calcul et animations de chargement. Le calcul se fait en deux temps : ECSF d'abord (affiché vite), NICE ensuite en arrière-plan. Modifier les preuves ou les paramètres ne recalcule plus à chaque clic : un bouton **Calculate** apparaît en haut à droite (case *Auto-recalculate* pour revenir au recalcul automatique). Changer de candidat calcule toujours immédiatement.
-
----
-
-## Limites connues
-- L'ECSF n'a ni rôle « cloud » ni rôle « IA » : ces profils ne sont pas mieux reconnus qu'en V1.
-- Le plan de formation optimise une correspondance de vocabulaire, pas une carrière : ses suggestions sont à relire.
-- Les conditions (permis, habilitation, langues) des candidats de démo sont fictives : GIAC ne les publie pas.
-- Le profil de référence (#163934, 31 certifications) sature autour de 100 % : utiliser Alice ou Marcus pour une démo.
-- Les scores peuvent dépasser 100 % (exigence du cahier des charges) : au-delà, une compétence est confirmée par beaucoup de certifications.
-
----
-
-## Pour modifier le projet
-- **Le calcul** : `CyberProfilV2/js/engine.js`. Relancer `node test_v2.js` après chaque changement.
-- **L'interface** : `CyberProfilV2/js/app.js` (le bloc « V2 MODULE » contient Match, Ranking, conditions et éditeur) et `index.html`.
-- **Les données** (`data/`) n'ont pas été modifiées par rapport à la version du prof. Chaque fichier existe en `.json` et en `.js` : l'application lit les `.js` (variables `window.*`), les tests lisent les `.json`. Les deux doivent rester identiques.
-- Le cahier des charges du prof est dans `CyberProfilV2/instructions.md`.
