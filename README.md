@@ -3,6 +3,8 @@
 Outil web (HTML, CSS, JavaScript, sans serveur ni base de données) qui compare des **candidats** et des **offres d'emploi** en cybersécurité, à partir des référentiels officiels **ENISA ECSF** (Europe) et **NIST NICE** (États-Unis).
 Le profil d'un candidat est déduit de **preuves vérifiables** : ses certifications GIAC et ses diplômes. Le calcul est **déterministe** : aucune IA dans l'évaluation, même entrée = même résultat, et chaque score renvoie à une preuve précise.
 
+**Démo en ligne : https://cybermatch-me5z.onrender.com/** (hébergement gratuit : le premier chargement peut prendre environ une minute).
+
 Ce dépôt contient la version fournie par le professeur et notre version améliorée.
 
 ---
@@ -47,6 +49,8 @@ Les deux peuvent tourner en même temps. `Ctrl+C` arrête un serveur.
 La version du prof affiche « Could not load profile » au démarrage : c'est un bug d'origine (voir plus bas), pas un problème d'installation.
 
 ### Deploy on Render
+
+Version en ligne : https://cybermatch-me5z.onrender.com/
 
 L'appli est un **Web Service** Python (pas un Static Site : le relais vers giac.org a besoin d'un serveur). Pas de framework : `server.py` suffit. Le fichier `render.yaml` à la racine décrit le service.
 
