@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CyberProfile CyberQuest / Job Template",
+  "description": "Deterministic cybersecurity job, internship, or mission proposal format expressed in both ENISA ECSF and NIST NICE frameworks.",
+  "type": "object",
+  "quest_metadata": {
+    "quest_id": "QUEST-2026-001",
+    "title": "Senior Cyber Incident Responder & Threat Hunter",
+    "organization": "European Cyber Defense Operations Center",
+    "created_at": "2026-10-28T00:00:00Z",
+    "last_updated": "2026-10-28T22:00:00Z",
+    "contract_type": "full_time_job",
+    "seniority_level": "senior"
+  },
+  "period": {
+    "start_date": "2027-01-01",
+    "duration_months": 36,
+    "is_indefinite": true,
+    "weekly_hours": 38
+  },
+  "location_and_remote": {
+    "workplace_type": "hybrid",
+    "office_location": {
+      "city": "Brussels",
+      "country": "Belgium",
+      "postal_code": "1000",
+      "address": "Rue de la Loi 200"
+    },
+    "remote_days_per_week": 3,
+    "remote_work_percentage": 60,
+    "remote_work_policy": "Flexible hybrid: 2 days in Brussels SOC, 3 days remote within EU"
+  },
+  "compensation": {
+    "currency": "EUR",
+    "frequency": "yearly",
+    "salary_min": 72000,
+    "salary_max": 95000,
+    "benefits": [
+      "Hospitalization insurance (DKV)",
+      "Pension fund contribution (8%)",
+      "Meal vouchers (8 EUR/day)",
+      "Home internet allowance (50 EUR/month)",
+      "Annual training budget (5000 EUR) for SANS/GIAC conferences"
+    ]
+  },
+  "equipment": {
+    "provided": [
+      "Laptop (Apple MacBook Pro M3 Max or ThinkPad P1 Gen 7)",
+      "Smartphone with unlimited EU voice and 50GB data",
+      "Company EV / Hybrid car or mobility budget (850 EUR/month)",
+      "High-speed fiber home Internet stipend",
+      "Hardware security tokens (2x YubiKey 5C NFC)",
+      "Dedicated SOC multi-monitor workstation setup"
+    ],
+    "required_from_candidate": [
+      "Valid home working space compliant with clean desk policy"
+    ]
+  },
+  "extra_requirements": {
+    "driving_license_required": true,
+    "driving_license_category": "B",
+    "security_clearance_required": true,
+    "security_clearance_level": "NATO Secret / EU Secret",
+    "citizenship_requirements": "EU Member State citizen",
+    "languages": [
+      { "language": "English", "proficiency_level": "C1 - Professional Working Proficiency" },
+      { "language": "French", "proficiency_level": "B2 - Independent User" }
+    ],
+    "minimum_years_experience": 4
+  },
+  "free_form_description": "We are seeking an experienced Cyber Incident Responder to join our Rapid Action CSIRT unit. You will spearhead investigations of sophisticated cyber attacks, conduct live triage, contain intrusions, analyze adversary TTPs, and author forensic incident dossiers for executive leadership.",
+  "framework_requirements": {
+    "ecsf": {
+      "target_role": "@incident-responder",
+      "target_role_title": "Cyber Incident Responder",
+      "elements": [
+        {
+          "dimension": "tasks",
+          "item_id": "IR-TK-01",
+          "item_title": "Handle and contain security incidents according to operational procedures",
+          "score_min": 50,
+          "score_desired": 85,
+          "score_max": 100,
+          "representation_weight_percent": 35,
+          "importance_weight": 5
+        },
+        {
+          "dimension": "tasks",
+          "item_id": "IR-TK-02",
+          "item_title": "Analyse cyber incidents to identify root causes and vulnerabilities",
+          "score_min": 50,
+          "score_desired": 80,
+          "score_max": 100,
+          "representation_weight_percent": 25,
+          "importance_weight": 5
+        },
+        {
+          "dimension": "skills",
+          "item_id": "IR-SK-01",
+          "item_title": "Identify, investigate and resolve security breaches and incidents",
+          "score_min": 60,
+          "score_desired": 90,
+          "score_max": 100,
+          "representation_weight_percent": 20,
+          "importance_weight": 5
+        },
+        {
+          "dimension": "deliverables",
+          "item_id": "IR-DL-01",
+          "item_title": "Incident reports and post-incident review documents",
+          "score_min": 40,
+          "score_desired": 75,
+          "score_max": 100,
+          "representation_weight_percent": 10,
+          "importance_weight": 4
+        },
+        {
+          "dimension": "knowledge",
+          "item_id": "IR-KN-01",
+          "item_title": "Incident management frameworks, tools and techniques",
+          "score_min": 50,
+          "score_desired": 80,
+          "score_max": 100,
+          "representation_weight_percent": 10,
+          "importance_weight": 4
+        }
+      ]
+    },
+    "nice": {
+      "target_category": "PD",
+      "target_category_title": "PROTECTION and DEFENSE",
+      "target_work_role": "PD-WRL-003",
+      "target_work_role_title": "Incident Response",
+      "elements": [
+        {
+          "element_type": "task",
+          "element_identifier": "T0246",
+          "text": "Perform real-time incident handling procedures",
+          "score_min": 50,
+          "score_desired": 85,
+          "score_max": 100,
+          "representation_weight_percent": 30,
+          "importance_weight": 5
+        },
+        {
+          "element_type": "task",
+          "element_identifier": "T0161",
+          "text": "Analyze host-based and network-based telemetry to identify adversary activity",
+          "score_min": 50,
+          "score_desired": 80,
+          "score_max": 100,
+          "representation_weight_percent": 25,
+          "importance_weight": 5
+        },
+        {
+          "element_type": "skill",
+          "element_identifier": "S0036",
+          "text": "Skill in performing packet-level analysis",
+          "score_min": 40,
+          "score_desired": 75,
+          "score_max": 100,
+          "representation_weight_percent": 15,
+          "importance_weight": 4
+        },
+        {
+          "element_type": "knowledge",
+          "element_identifier": "K0046",
+          "text": "Knowledge of intrusion detection methods and techniques",
+          "score_min": 50,
+          "score_desired": 80,
+          "score_max": 100,
+          "representation_weight_percent": 15,
+          "importance_weight": 4
+        },
+        {
+          "element_type": "task",
+          "element_identifier": "T0278",
+          "text": "Coordinate incident response activities across organizational stakeholders",
+          "score_min": 40,
+          "score_desired": 70,
+          "score_max": 100,
+          "representation_weight_percent": 15,
+          "importance_weight": 4
+        }
+      ]
+    }
+  }
+}

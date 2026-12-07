@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberMatch | Deterministic ECSF & NIST NICE matching</title>
+  <meta name="description" content="Automated, deterministic mapping and scoring of GIAC certifications and academic degrees to ENISA ECSF and NIST NICE frameworks">
+  <link rel="stylesheet" href="css/styles.css?v=2.9">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body class="dark-theme is-computing" data-page="section-profile">
+  <div class="shell">
+
+    <!-- V2: vertical sidebar navigation -->
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">CM</span>
+        <div>
+          <strong>CyberMatch</strong>
+          <span>ECSF &amp; NICE, deterministic</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <span class="side-label">Workflow</span>
+        <button id="nav-btn-profile" class="main-nav-btn active" data-target="section-profile"><span class="step">1</span>Candidate</button>
+        <button id="nav-btn-quests" class="main-nav-btn" data-target="section-quests"><span class="step">2</span>Job offer</button>
+        <button id="nav-btn-match" class="main-nav-btn" data-target="section-match"><span class="step">3</span>Match</button>
+        <button id="nav-btn-ranking" class="main-nav-btn" data-target="section-ranking"><span class="step">4</span>Ranking</button>
+        <span class="side-label">Reference</span>
+        <button id="nav-btn-about" class="main-nav-btn" data-target="section-about"><span class="step">i</span>Method &amp; about</button>
+      </nav>
+
+      <div class="side-tools">
+        <span class="side-label">Files</span>
+        <button id="btn-import-json-trigger" class="side-tool" title="Load a profile or a job offer (JSON)">Import JSON</button>
+        <button id="btn-export-json" class="side-tool" title="Export the current page's object as JSON">Export JSON</button>
+        <button id="btn-print" class="side-tool" title="A4 report: the candidate profile on the Candidate page, the match report elsewhere. Choose &quot;Save as PDF&quot; in the dialog.">PDF report</button>
+        <input type="file" id="json-file-input" accept=".json" style="display: none;" />
+        <span class="side-label">Settings</span>
+        <button id="btn-scoring-params-open" class="side-tool">Scoring parameters</button>
+        <button id="theme-toggle" class="side-tool">Light mode</button>
+      </div>
+
+      <p class="side-note" role="note"><strong>Beta.</strong> Scoring under calibration. V1 prototype vibe coded with Gemini, reworked in V2; the evaluation itself uses no AI.</p>
+    </aside>
+
+    <div class="workspace">
+
+      <!-- V2: the candidate / offer pair is always visible -->
+      <div class="pairbar" aria-live="polite">
+        <button class="pair-slot" data-goto="section-profile">
+          <span class="pair-kicker">Candidate</span>
+          <span id="pair-candidate" class="pair-value">—</span>
+        </button>
+        <span class="pair-sep" aria-hidden="true">vs</span>
+        <button class="pair-slot" data-goto="section-quests">
+          <span class="pair-kicker">Job offer</span>
+          <span id="pair-quest" class="pair-value">—</span>
+        </button>
+        <button class="pair-score" data-goto="section-match" title="Open the match analysis">
+          <span id="pair-score" class="pair-score-num">—</span>
+          <span id="pair-verdict" class="pair-score-label">match</span>
+        </button>
+        <span class="calc-indicator" role="status" aria-live="polite"><span class="calc-dot" aria-hidden="true"></span><span class="calc-main">Recalculating…</span><span class="calc-bg">Computing NICE…</span></span>
+        <button id="btn-calculate" class="btn btn-primary calc-btn" title="Recompute all scores with the current evidence and parameters">Calculate</button>
+      </div>
+
+    <!-- =====================================================================
+         MAIN TAB 1: CYBER PROFILE
+         ===================================================================== -->
+    <main id="section-profile" class="main-tab-content">
+      <div class="page-head">
+        <h1>Candidate</h1>
+        <p>Who the candidate is according to ENISA ECSF and NIST NICE, derived only from verifiable evidence: GIAC certifications and degrees.</p>
+      </div>
+      <div class="profile-layout">
+      <aside class="profile-aside">
+      <!-- Practitioner Lookup Card -->
+      <section class="card lookup-card">
+        <div class="lookup-wrapper">
+          <div class="lookup-input-bar">
+            <div class="input-group">
+              
+              <input type="text" id="practitioner-input" class="text-input" placeholder="GIAC analyst number or name" value="163934" />
+            </div>
+            <button id="btn-search" class="btn btn-primary">Load</button>
+          </div>
+          <button id="btn-new-candidate" class="btn btn-outline btn-sm new-cand-btn" title="Look the name or GIAC number up on giac.org; if not found, create an empty candidate to fill in by hand">+ New candidate from this name / GIAC number</button>
+
+          <div class="demo-chips">
+            <span class="chip-label">Demo candidates</span>
+            <button class="chip active" data-id="163934">Jérôme Dossogne (#163934, 31 certs)</button>
+            <button class="chip" data-id="demo_dfir">Marcus Vance (DFIR & Threat Hunter)</button>
+            <button class="chip" data-id="demo_pentest">Alice Chen (Pentester / Red Team)</button>
+            <button class="chip" data-id="demo_ciso">Sophia Al-Mansoor (CISO & GRC)</button>
+            <button class="chip" data-id="demo_cloud">David Kowalski (Cloud Security)</button>
+            <button class="chip" data-id="demo_ai">Elena Rostova (AI Security)</button>
+          </div>
+
+          <div id="custom-chips" class="demo-chips" hidden>
+            <span class="chip-label">Your candidates</span>
+            <div id="custom-chips-list" class="custom-chips-list"></div>
+          </div>
+
+          <div id="search-status" class="status-bar">
+            Ready. Dual-framework engine active (ENISA ECSF & NIST NICE).
+          </div>
+        </div>
+      </section>
+
+      <!-- Practitioner Profile Summary, Certs Ribbon & Academic Degrees -->
+      <section class="card">
+        <div class="practitioner-ribbon">
+          <div class="practitioner-identity">
+            <div id="practitioner-avatar" class="avatar-badge">…</div>
+            <div class="identity-meta">
+              <h2 id="practitioner-name">Loading…</h2>
+              <p id="practitioner-meta"></p>
+            </div>
+          </div>
+        </div>
+
+        <details class="portfolio-details" open>
+          <summary>Evidence (certifications &amp; degrees)</summary>
+
+          <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-top: 0.75rem;">
+            <label class="toggle-label auto-recalc" title="When off, changes are applied when you press Calculate"><input type="checkbox" id="toggle-auto-recalc" /> Auto-recalculate</label>
+            <button id="btn-add-cert-modal-open" class="btn btn-primary btn-sm">+ Add GIAC cert</button>
+            <button id="btn-select-all-certs" class="btn btn-outline btn-sm">Enable all</button>
+            <button id="btn-deselect-all-certs" class="btn btn-outline btn-sm">Disable all</button>
+            <button id="btn-reset-certs" class="btn btn-outline btn-sm">Reset</button>
+          </div>
+
+        <!-- Academic Degrees Selector (Mandatory requirement from instructions.md) -->
+        <div style="margin-top: 0.75rem; padding-top: 0.25rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">
+              Academic Degrees & Diplomas in Profile Corpus:
+            </span>
+            <span id="degrees-count-badge" class="badge badge-info">1 / 4 Active</span>
+          </div>
+
+          <div class="degrees-container">
+            <label class="degree-card-item selected" data-deg-id="m_secuc">
+              <input type="checkbox" id="deg-m-secuc" checked />
+              <div class="degree-info">
+                <span class="degree-title">Master in Cybersecurity</span>
+                <span class="degree-meta">ULB, UCL, UNamur, HE2B/ESI, HELB, RMA • 120 ECTS</span>
+              </div>
+            </label>
+
+            <label class="degree-card-item" data-deg-id="b_dev">
+              <input type="checkbox" id="deg-b-dev" />
+              <div class="degree-info">
+                <span class="degree-title">Bachelor in IT Software Development</span>
+                <span class="degree-meta">HE2B ESI (Développeur d'applications) • 180 ECTS</span>
+              </div>
+            </label>
+
+            <label class="degree-card-item" data-deg-id="b_net">
+              <input type="checkbox" id="deg-b-net" />
+              <div class="degree-info">
+                <span class="degree-title">Bachelor in IT Networks &amp; Telecom</span>
+                <span class="degree-meta">HE2B ESI (Réseaux et Télécoms) • 180 ECTS</span>
+              </div>
+            </label>
+
+            <label class="degree-card-item" data-deg-id="b_ind">
+              <input type="checkbox" id="deg-b-ind" />
+              <div class="degree-info">
+                <span class="degree-title">Bachelor in IT Industrial (OT)</span>
+                <span class="degree-meta">HE2B ESI (Informaticien Industriel / OT) • 180 ECTS</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Certifications Pills -->
+        <div class="certs-header-controls" style="margin-top: 1.25rem;">
+          <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">
+            Active GIAC Certifications in Match Corpus:
+          </span>
+          <span id="certs-count-badge" class="badge badge-info">—</span>
+        </div>
+
+        <div id="certs-pills-container" class="cert-pills-container">
+          <!-- Dynamically rendered -->
+        </div>
+        </details>
+      </section>
+
+      <!-- V2: hiring conditions, checked against the offer's knock-out requirements -->
+      <details class="card conditions-card">
+        <summary class="card-title">Hiring conditions</summary>
+        <p class="card-hint">Not part of the profile scores. Used as pass / fail checks on the Match page.</p>
+        <div class="cond-grid">
+          <label class="toggle-label"><input type="checkbox" id="cond-licence" /> Driving licence B</label>
+          <label class="cond-field">Security clearance
+            <select id="cond-clearance" class="select-input">
+              <option value="0">None</option>
+              <option value="1">Confidential</option>
+              <option value="2">Secret (NATO / EU)</option>
+              <option value="3">Top Secret</option>
+            </select>
+          </label>
+          <label class="cond-field">Experience (years)
+            <input type="number" id="cond-experience" class="text-input" min="0" max="50" value="0" />
+          </label>
+        </div>
+        <div class="cond-langs" id="cond-langs"><!-- language selects rendered by JS --></div>
+      </details>
+      </aside>
+
+      <div class="profile-main">
+      <p class="stale-note" role="status">Evidence or parameters changed: press <strong>Calculate</strong> (top right) to update these results.</p>
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">ECSF profile</h2>
+          <span id="ecsf-profile-meta" class="card-meta"></span>
+        </div>
+        <p class="card-hint">The 12 ENISA roles, ranked by how well the evidence covers each role's statements. Right column: the certification or degree that corroborates the most statements of the role. Click a role for the statement-level detail.</p>
+        <div id="ecsf-bars" class="rbars"></div>
+        <div class="inspector-card profile-inspector" id="inspector-section" style="display: none;">
+          <div class="inspector-header">
+            <div class="inspector-role-info">
+              <div class="inspector-role-title">
+                <h2 id="inspector-role-title">Role Title</h2>
+                <span id="inspector-role-badge" class="badge badge-success">Rank #1 • 100% Match</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem;">
+            <div id="inspector-role-summary" class="item-row" style="border-left: 4px solid var(--accent-blue);">
+              <!-- Summary statement -->
+            </div>
+            <div id="inspector-role-mission" class="item-row" style="border-left: 4px solid var(--accent-purple);">
+              <!-- Mission statement -->
+            </div>
+          </div>
+
+          <!-- Inspector Subtabs -->
+          <div class="inspector-subtabs" id="inspector-subtabs-container">
+            <!-- Subtabs rendered dynamically -->
+          </div>
+
+          <!-- Items Container -->
+          <div id="inspector-items-container">
+            <!-- Items rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">NICE profile</h2>
+          <span id="nice-profile-meta" class="card-meta"></span>
+        </div>
+        <p class="card-hint">The 42 NIST work roles, grouped by their 5 categories. Top 10 shown by default.</p>
+        <div id="nice-bars" class="rbars"></div>
+        <button id="btn-nice-all" class="btn btn-outline btn-sm rbars-more" hidden>Show all 42</button>
+        <div class="inspector-card profile-inspector" id="nice-inspector-section" style="display: none;">
+          <div class="inspector-header">
+            <div class="inspector-role-info">
+              <div class="inspector-role-title">
+                <h2 id="nice-inspector-title">NICE Work Role Details</h2>
+                <span id="nice-inspector-badge" class="badge badge-success">100% Match</span>
+              </div>
+              <p id="nice-inspector-cat" style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.25rem;">Category</p>
+            </div>
+          </div>
+
+          <div id="nice-inspector-desc" class="item-row" style="border-left: 4px solid var(--accent-blue); margin-bottom: 1.25rem;">
+            <!-- Work role text description -->
+          </div>
+
+          <div class="inspector-subtabs">
+            <button class="subtab-btn active" data-nice-tab="tasks">Tasks (<span id="nice-tasks-count">0</span>)</button>
+            <button class="subtab-btn" data-nice-tab="skills">Skills (<span id="nice-skills-count">0</span>)</button>
+            <button class="subtab-btn" data-nice-tab="knowledge">Knowledge (<span id="nice-know-count">0</span>)</button>
+          </div>
+
+          <div id="nice-inspector-items-container">
+            <!-- Items rendered dynamically -->
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Skills <span id="skills-count" class="card-meta"></span></h2>
+          <div class="skills-opts">
+            <button type="button" id="btn-skills-copy" class="btn btn-outline btn-sm">Copy for LinkedIn</button>
+          </div>
+        </div>
+        <p class="card-hint">Up to 100 LinkedIn skills (LinkedIn's limit), from the most specific to the most generic. A skill is proven, not declared: the number is how many of the candidate's certifications and degrees contain it. Click a skill to see the proof.</p>
+        <div id="skills-list" class="skills-list"></div>
+        <div id="skills-proof" class="skills-proof" hidden></div>
+      </section>
+      </div><!-- /profile-main -->
+      </div><!-- /profile-layout -->
+    </main>
+
+    <!-- =====================================================================
+         MAIN TAB 2: CYBER QUESTS (JOBS, INTERNSHIPS, MISSIONS)
+         ===================================================================== -->
+    <main id="section-quests" class="main-tab-content" style="display: none;">
+      <div class="page-head">
+        <h1>Job offer</h1>
+        <p>An offer is a list of official ECSF / NICE statements, each with the level the employer expects. Edits apply immediately to the match.</p>
+      </div>
+
+      <!-- V2: pick or create an offer -->
+      <section class="card offer-picker">
+        <label class="offer-picker-field">Offer
+          <select id="quest-select" class="select-input"></select>
+        </label>
+        <div class="offer-picker-actions">
+          <button id="btn-new-offer" class="btn btn-primary btn-sm">+ New offer</button>
+          <button id="btn-delete-offer" class="btn btn-outline btn-sm" hidden>Delete this offer</button>
+          <button id="btn-import-quest-json" class="btn btn-outline btn-sm">Import JSON</button>
+          <button id="btn-export-quest-json" class="btn btn-outline btn-sm">Export JSON</button>
+        </div>
+
+        <form id="new-offer-form" class="new-offer-form" hidden>
+          <h2 class="card-title">New offer</h2>
+          <p class="card-hint">Three choices. Requirements are pre-filled from the role's official tasks, skills, knowledge and deliverables; adjust them afterwards.</p>
+          <div class="new-offer-grid">
+            <label>Title<input type="text" id="new-offer-title" class="text-input" placeholder="e.g. SOC Analyst" required /></label>
+            <label>Contract type
+              <select id="new-offer-contract" class="select-input">
+                <option value="full_time_job">Job</option>
+                <option value="internship">Internship</option>
+                <option value="mission">Mission / freelance</option>
+                <option value="thesis">Master thesis</option>
+              </select>
+            </label>
+            <label>ECSF role<select id="new-offer-role" class="select-input"></select></label>
+          </div>
+          <div class="new-offer-actions">
+            <button type="submit" class="btn btn-primary btn-sm">Create offer</button>
+            <button type="button" id="btn-new-offer-cancel" class="btn btn-outline btn-sm">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 1. Essentials -->
+      <section class="card">
+        <h2 class="card-title">1. The position</h2>
+        <div class="offer-grid">
+          <label class="form-group">Title
+            <input type="text" id="quest-title-input" class="text-input" />
+          </label>
+          <label class="form-group">Employer
+            <input type="text" id="quest-org-input" class="text-input" />
+          </label>
+          <label class="form-group">Contract type
+            <select id="quest-contract-select" class="select-input">
+              <option value="full_time_job">Job</option>
+              <option value="internship">Internship</option>
+              <option value="mission">Mission / freelance</option>
+              <option value="thesis">Master thesis</option>
+            </select>
+          </label>
+          <label class="form-group">ECSF role (Europe)
+            <select id="quest-ecsf-role-select" class="select-input"></select>
+          </label>
+          <label class="form-group">NICE work role (US), filled automatically
+            <select id="quest-nice-role-select" class="select-input"></select>
+          </label>
+          <div class="form-group form-group-btn">
+            <button id="btn-sync-frameworks" class="btn btn-outline btn-sm" title="Fill the NICE role from the ECSF role">Re-sync NICE from ECSF</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Requirements -->
+      <section class="card">
+        <div class="req-head">
+          <div>
+            <h2 class="card-title">2. Requirements</h2>
+            <p class="card-hint">Level expected for each statement (0-100). Below <strong>Min</strong> = gap; from <strong>Desired</strong> = fully met. <strong>Importance</strong> weighs the requirement in the match score.</p>
+          </div>
+          <label class="toggle-label req-adv-toggle"><input type="checkbox" id="req-show-adv" /> Show Max and Time %</label>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="quest-req-table req-table">
+            <thead>
+              <tr>
+                <th>Requirement</th>
+                <th class="col-num">Min</th>
+                <th class="col-num">Desired</th>
+                <th class="col-num col-adv">Max</th>
+                <th class="col-num col-adv">Time %</th>
+                <th class="col-imp">Importance</th>
+                <th class="col-x"><span class="sr-only">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="quest-req-tbody"></tbody>
+          </table>
+        </div>
+        <div class="req-add">
+          <select id="req-add-source" class="select-input" aria-label="Statement to add"></select>
+          <button id="btn-req-add" class="btn btn-outline btn-sm">Add requirement</button>
+          <span id="req-time-total" class="req-time-total col-adv-inline"></span>
+        </div>
+      </section>
+
+      <!-- 3. Conditions -->
+      <section class="card">
+        <h2 class="card-title">3. Conditions</h2>
+        <p class="card-hint">Pass / fail checks shown in Match, never mixed into the percentage.</p>
+        <div class="offer-grid">
+          <label class="form-group">Security clearance
+            <select id="quest-clearance-select" class="select-input">
+              <option value="None">None</option>
+              <option value="Confidential">Confidential</option>
+              <option value="NATO Secret">Secret (NATO / EU)</option>
+              <option value="Top Secret">Top Secret</option>
+            </select>
+          </label>
+          <label class="form-group">Driving licence
+            <select id="quest-license-select" class="select-input">
+              <option value="None">Not required</option>
+              <option value="B">Required (B)</option>
+            </select>
+          </label>
+          <label class="form-group">Minimum experience (years)
+            <input type="number" id="quest-experience-input" class="text-input" min="0" max="40" value="0" />
+          </label>
+        </div>
+      </section>
+
+      <!-- 4. Details (informative, not scored) -->
+      <details class="card offer-details">
+        <summary>More details: seniority, dates, remote, salary, equipment, description (informative, not scored)</summary>
+        <div class="offer-grid" style="margin-top: 1rem;">
+          <label class="form-group">Seniority
+            <select id="quest-seniority-select" class="select-input">
+              <option value="junior">Junior (0-2 years)</option>
+              <option value="mid">Mid-level (2-5 years)</option>
+              <option value="senior">Senior (5+ years)</option>
+              <option value="lead">Lead / executive</option>
+            </select>
+          </label>
+          <label class="form-group">Start date
+            <input type="date" id="quest-start-date" class="text-input" />
+          </label>
+          <label class="form-group">Duration (months)
+            <input type="number" id="quest-duration-months" class="text-input" min="0" />
+          </label>
+          <label class="form-group">Remote work
+            <select id="quest-remote-select" class="select-input">
+              <option value="hybrid">Hybrid</option>
+              <option value="remote">Fully remote</option>
+              <option value="onsite">On-site only</option>
+            </select>
+          </label>
+          <div class="form-group">Salary
+            <div class="salary-row">
+              <input type="number" id="quest-salary-min" class="text-input" placeholder="Min" aria-label="Minimum salary" />
+              <input type="number" id="quest-salary-max" class="text-input" placeholder="Max" aria-label="Maximum salary" />
+              <select id="quest-salary-currency" class="select-input" aria-label="Currency">
+                <option value="EUR">EUR</option><option value="USD">USD</option><option value="GBP">GBP</option><option value="CHF">CHF</option>
+              </select>
+              <select id="quest-salary-freq" class="select-input" aria-label="Frequency">
+                <option value="yearly">/ year</option><option value="monthly">/ month</option><option value="daily">/ day</option><option value="hourly">/ hour</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top: 0.75rem;">Equipment provided
+          <div class="equip-row">
+            <label class="toggle-label"><input type="checkbox" id="equip-laptop" checked /> Laptop</label>
+            <label class="toggle-label"><input type="checkbox" id="equip-phone" checked /> Phone</label>
+            <label class="toggle-label"><input type="checkbox" id="equip-car" /> Car / mobility budget</label>
+            <label class="toggle-label"><input type="checkbox" id="equip-internet" checked /> Home internet</label>
+            <label class="toggle-label"><input type="checkbox" id="equip-yubikey" /> Hardware security keys</label>
+          </div>
+        </div>
+        <label class="form-group" style="margin-top: 0.75rem;">Description (the only free-text field)
+          <textarea id="quest-desc-input" class="text-input" rows="3" style="resize: vertical; font-family: var(--font-sans);"></textarea>
+        </label>
+      </details>
+
+      <div class="offer-footer">
+        <button id="btn-match-current-quest" class="btn btn-primary">See the match with the current candidate →</button>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         MAIN TAB 3: CYBER MATCH (DIFFERENTIAL PROFILE TO QUEST MATCHING)
+         ===================================================================== -->
+    <main id="section-match" class="main-tab-content" style="display: none;">
+      <div class="page-head">
+        <h1>Match</h1>
+        <p>Each requirement of the offer is matched against the candidate's evidence. The score is the importance-weighted share of requirements satisfied.</p>
+      </div>
+
+      <section class="card match-verdict">
+        <div class="verdict-score">
+          <span id="mv-score" class="verdict-num">—</span>
+          <span id="mv-label" class="verdict-label">—</span>
+        </div>
+        <div class="verdict-body">
+          <p id="mv-sentence" class="verdict-sentence"></p>
+          <div id="mv-decomp" class="decomp" aria-label="Score decomposition by requirement"></div>
+          <p class="decomp-legend"><span class="lg lg-earned"></span>points earned <span class="lg lg-lost"></span>points lost (bar width = importance)</p>
+        </div>
+      </section>
+
+      <div class="match-grid">
+        <section class="card">
+          <h2 class="card-title">Requirements</h2>
+          <p class="card-hint">Marker = candidate level. Ticks = minimum and desired levels set by the offer. Click a row for the evidence.</p>
+          <div id="mv-reqs" class="req-list"></div>
+        </section>
+
+        <div class="match-side">
+          <section class="card">
+            <h2 class="card-title">Conditions</h2>
+            <p class="card-hint">Pass / fail. Edit them on the Candidate page.</p>
+            <ul id="mv-conditions" class="cond-list"></ul>
+          </section>
+
+          <section class="card">
+            <h2 class="card-title">Training plan</h2>
+            <p class="card-hint">GIAC certifications that would raise this match the most, picked one at a time by re-running the same engine.</p>
+            <ol id="mv-plan" class="plan-list"></ol>
+            <button id="btn-plan-compute" class="btn btn-outline btn-sm">Compute plan</button>
+          </section>
+
+          <section class="card">
+            <h2 class="card-title">Other strong roles</h2>
+            <p class="card-hint">ECSF roles where the candidate scores well besides the offer's role.</p>
+            <ul id="mv-bonus" class="bonus-list"></ul>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         V2 TAB: RANKING (all candidates x all offers)
+         ===================================================================== -->
+    <main id="section-ranking" class="main-tab-content" style="display: none;">
+      <div class="page-head">
+        <h1>Ranking</h1>
+        <p>Every known candidate against every known offer, with the current scoring parameters. Click a cell to open that pair in Match.</p>
+      </div>
+      <section class="card">
+        <div id="rank-matrix" class="rank-wrap"><p class="loading-line"><span class="spinner" aria-hidden="true"></span>Matching every candidate against every offer…</p></div>
+        <p class="decomp-legend">Score in %. <span class="ko-dot"></span> = at least one blocking condition. Imported candidates and the offer being edited are included.</p>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         MAIN TAB 4: ABOUT & DETERMINISM
+         ===================================================================== -->
+    <main id="section-about" class="main-tab-content" style="display: none;">
+      <section class="card" style="margin-bottom: 1.25rem;">
+        <div style="display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 280px;">
+            <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem;">About CyberMatch</h2>
+            <p style="font-size: 1rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+              CyberMatch is a <strong>deterministic Human Capital Management (HCM) platform</strong> that maps practitioner certifications and academic diplomas to standardized European and US cybersecurity workforce frameworks, with every score traceable to its evidence instead of inferred by a language model.
+            </p>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              <span class="badge badge-gold" style="font-size: 0.85rem; padding: 0.4rem 0.75rem;">V1 vibe coded with Gemini, reworked in V2</span>
+              <span class="badge badge-info" style="font-size: 0.85rem; padding: 0.4rem 0.75rem;">Zero AI in Evaluation Engine</span>
+              <span class="badge badge-success" style="font-size: 0.85rem; padding: 0.4rem 0.75rem;">Full Provenance & Auditability</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Deterministic > GenAI LLM Matching -->
+      <section class="card" style="margin-bottom: 1.25rem;">
+        <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--accent-cyan);">
+          Why Deterministic Evaluation Beats GenAI LLM CV Screening
+        </h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+          <div class="item-row" style="border-left: 4px solid var(--accent-rose);">
+            <h4 style="font-size: 0.95rem; font-weight: 700; color: #fb7185; margin-bottom: 0.25rem;">The Flaw of GenAI Screeners (GIGO)</h4>
+            <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
+              LLM-based CV matching suffers from <em>Garbage In, Garbage Out</em>. Candidates generate exaggerated CVs using AI, and employers parse them with AI. The resulting matching is non-deterministic, hallucinates proficiencies, lacks auditable evidence, and violates GDPR fairness standards.
+            </p>
+          </div>
+
+          <div class="item-row" style="border-left: 4px solid var(--accent-emerald);">
+            <h4 style="font-size: 0.95rem; font-weight: 700; color: #34d399; margin-bottom: 0.25rem;">The Deterministic CyberMatch Solution</h4>
+            <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
+              All claims are grounded in verified GIAC certifications and accredited academic curricula (ULB, UCL, UNamur, HE2B/ESI). Job proposals are strictly constrained to standard framework taxonomies (ENISA ECSF & NIST NICE). Every score is transparent, explainable, and 100% reproducible.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-bottom: 1.25rem;">
+        <h3 class="card-title">How a score is computed (V2 "evidence" model)</h3>
+        <ol class="method-list">
+          <li><strong>Breadth</strong>: share of the statement's specific words found in the candidate's evidence, each word weighted by its rarity across the GIAC catalogue (IDF). "forensics" counts more than "management".</li>
+          <li><strong>Depth</strong>: number of independent documents that corroborate the statement (a phrase, or two distinct words). 1 document = 0.5, 2 = 0.65, … capped at 1.25, so a very deep profile can exceed 100&nbsp;%.</li>
+          <li><strong>Statement score</strong> = breadth × depth. A statement counts as matched from 50&nbsp;%.</li>
+          <li><strong>Requirement</strong>: at or above "desired" = full weight; between min and desired = 60 to 100&nbsp;%; below min = at most 30&nbsp;%. Match score = earned weight ÷ total weight.</li>
+          <li><strong>Conditions</strong> (licence, clearance, experience, languages) are checked separately and never blended into the percentage.</li>
+        </ol>
+        <p class="card-hint">The V1 models (match-point count, coverage, TF-IDF) remain selectable in the scoring parameters.</p>
+      </section>
+
+      <!-- Framework Sources & Reference Prompt File -->
+      <section class="card">
+        <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem;">Official References & Reference Prompt</h3>
+        <ul style="list-style-type: none; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.88rem;">
+          <li>
+            <strong>Original Prompt & Instructions File:</strong>
+            <a href="instructions.md" target="_blank" style="color: var(--text-link); text-decoration: underline; margin-left: 0.5rem;">View instructions.md in repository</a>
+          </li>
+          <li>
+            <strong>ENISA European Cybersecurity Skills Framework (ECSF v1):</strong>
+            <a href="https://www.enisa.europa.eu/topics/skills-and-competences/skills-development/european-cybersecurity-skills-framework-ecsf" target="_blank" style="color: var(--text-link); margin-left: 0.5rem;">ENISA ECSF Portal</a> •
+            <a href="https://github.com/enisaeu/ECSF" target="_blank" style="color: var(--text-link);">GitHub Repository</a>
+          </li>
+          <li>
+            <strong>NIST NICE Cybersecurity Workforce Framework (SP 800-181 r2.2.0):</strong>
+            <a href="https://csrc.nist.gov/Projects/cprt" target="_blank" style="color: var(--text-link); margin-left: 0.5rem;">NIST CPRT Resource Center</a>
+          </li>
+          <li>
+            <strong>Belgian Academic Degrees Curricula:</strong>
+            <a href="https://www.ulb.be/en/programme/m-secuc#programme" target="_blank" style="color: var(--text-link); margin-left: 0.5rem;">Master in CyberSecurity (ULB/ESI/Partner Universities)</a> •
+            <a href="https://he2b.be/formations/developpeur-dapplications/" target="_blank" style="color: var(--text-link);">HE2B ESI Bachelier Développeur d'applications</a> •
+            <a href="https://he2b.be/formations/bachelier-en-informatique/" target="_blank" style="color: var(--text-link);">HE2B ESI Réseaux</a> •
+            <a href="https://he2b.be/formations/informaticien-industriel/" target="_blank" style="color: var(--text-link);">HE2B ESI Informatique Industrielle (OT)</a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         MODAL 1: SCORING PARAMETERS (COGWHEEL DRAWER)
+         ===================================================================== -->
+    <div id="scoring-modal" class="modal-overlay hidden">
+      <div class="modal-content scoring-modal">
+        <div class="modal-header">
+          <h3 style="font-size: 1.15rem; font-weight: 700;">Scoring parameters</h3>
+          <button id="scoring-modal-close-btn" class="btn btn-outline btn-sm">Close</button>
+        </div>
+        <div class="modal-body">
+          <p class="card-hint">Every change recomputes all scores immediately. "Reset Defaults" restores the V2 settings.</p>
+
+          <h4 class="param-group">1. Scoring model</h4>
+          <div class="param-row">
+            <div class="param-desc">
+              <h4>How a framework statement is scored</h4>
+              <p id="scoring-model-hint">Breadth (share of the statement's rare words found) × depth (number of certifications that confirm it).</p>
+            </div>
+            <select id="scoring-model-select" class="select-input" style="width: 240px;">
+              <option value="evidence" selected>Evidence (V2, default)</option>
+              <option value="hit_count">Search Engine (V1)</option>
+            </select>
+          </div>
+
+          <h4 class="param-group">2. Word matching (all models)</h4>
+          <div class="param-row" style="flex-direction: column; align-items: stretch;">
+            <div class="param-desc" style="margin-bottom: 0.5rem;">
+              <h4>Ignored keywords</h4>
+              <p>Words too common to prove anything; they are removed before matching. Default: "cybersecurity", present everywhere.</p>
+            </div>
+            <div id="ignored-tags-box" class="tags-box">
+              <!-- Dynamically populated tags -->
+            </div>
+            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+              <input type="text" id="input-new-ignored-word" class="text-input" placeholder="Add a word to ignore (e.g. compliance)" />
+              <button id="btn-add-ignored-word" class="btn btn-outline btn-sm">+ Add</button>
+            </div>
+          </div>
+          <div class="param-toggles">
+            <label class="toggle-label"><input type="checkbox" id="toggle-synonyms" checked /> <span><strong>Synonyms</strong>: "pentest" also finds "penetration testing"</span></label>
+            <label class="toggle-label"><input type="checkbox" id="toggle-stemming" checked /> <span><strong>Stemming</strong>: "testing", "tests", "tested" count as the same word</span></label>
+            <label class="toggle-label"><input type="checkbox" id="toggle-fuzzy" checked /> <span><strong>Fuzzy match</strong>: one-letter differences accepted ("analyse" = "analyze")</span></label>
+          </div>
+
+          <fieldset id="hitcount-params" class="param-fieldset">
+            <legend class="param-group">3. Search Engine model only (V1)</legend>
+            <p id="hitcount-note" class="card-hint">No effect with the current model. Select "Search Engine" above to use these two settings.</p>
+            <div class="param-row">
+              <div class="param-desc">
+                <h4>Points per keyword match</h4>
+                <p>Points earned each time a word of the statement is found in a certification.</p>
+              </div>
+              <div class="param-control">
+                <div class="number-spinner">
+                  <button id="btn-ppm-dec">▼</button>
+                  <input type="number" id="input-points-per-match" min="1" max="50" value="1" />
+                  <button id="btn-ppm-inc">▲</button>
+                </div>
+              </div>
+            </div>
+            <div class="param-row">
+              <div class="param-desc">
+                <h4>Points per 10 %</h4>
+                <p>Points needed to gain 10 % on a statement (5 = 50 points for 100 %). Lower = more generous.</p>
+              </div>
+              <div class="param-control">
+                <div class="number-spinner">
+                  <button id="btn-pts10-dec">▼</button>
+                  <input type="number" id="input-points-per-10pct" min="1" max="100" value="5" />
+                  <button id="btn-pts10-inc">▲</button>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <div style="margin-top: 1.25rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+            <button id="btn-reset-scoring-params" class="btn btn-outline btn-sm">Reset Defaults</button>
+            <button id="btn-share-params-link" class="btn btn-primary btn-sm" title="Link that reopens the app with these settings, this candidate and this offer">Copy shareable link</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: ADD GIAC CERTIFICATION
+         ===================================================================== -->
+    <div id="add-cert-modal" class="modal-overlay hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 style="font-size: 1.15rem; font-weight: 700;">Add GIAC Certification to Profile</h3>
+          <button id="modal-close-btn" class="btn btn-outline btn-sm">Close</button>
+        </div>
+        <div class="modal-body">
+          <input type="text" id="modal-search-input" class="text-input" style="padding-left: 1rem;" placeholder="Search certifications by code or name..." />
+          <div id="modal-cert-list" style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; max-height: 400px; overflow-y: auto;">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>
+        CyberMatch • Deterministic Human Capital Management Platform (HCM)
+      </p>
+      <p style="margin-top: 0.25rem;">
+        Integrated with <a href="https://www.enisa.europa.eu/topics/skills-and-competences/skills-development/european-cybersecurity-skills-framework-ecsf" target="_blank" style="color: var(--text-link);">ENISA ECSF (v1)</a>, <a href="https://csrc.nist.gov/projects/cprt" target="_blank" style="color: var(--text-link);">NIST NICE (v2.2.0)</a>, <a href="https://www.giac.org" target="_blank" style="color: var(--text-link);">GIAC Certifications</a>, and <a href="https://www.ulb.be/en/programme/m-secuc#programme" target="_blank" style="color: var(--text-link);">Academic Degrees</a>.
+      </p>
+      <p style="margin-top: 0.25rem; font-size: 0.75rem; color: var(--text-muted);">
+        V1 vibe coded with Gemini, reworked in V2 • All evaluations deterministic, no AI in the scoring.
+      </p>
+    </footer>
+
+    </div><!-- /workspace -->
+  </div><!-- /shell -->
+
+  <!-- Framework & Reference Data Bundles -->
+  <script src="data/ecsf_prepared.js"></script>
+  <script src="data/giac_certifications.js"></script>
+  <script src="data/sample_practitioners.js"></script>
+  <script src="data/cyber_thesaurus.js"></script>
+  <script src="data/nice_prepared.js"></script>
+  <script src="data/academic_degrees.js"></script>
+  <script src="data/framework_mapping.js"></script>
+  <script src="data/sample_quests.js"></script>
+  <script src="data/extra_quests.js"></script>
+  <script src="data/skills.js"></script>
+
+  <!-- Deterministic Engine & Application Controller -->
+  <script src="js/engine.js?v=3.0"></script>
+  <script src="js/app.js?v=3.0"></script>
+  <!-- V2: A4 report, filled just before printing (only element printed) -->
+  <div id="print-report" aria-hidden="true"></div>
+</body>
+</html>

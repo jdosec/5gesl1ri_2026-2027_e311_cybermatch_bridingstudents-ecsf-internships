@@ -1,0 +1,545 @@
+{
+  "163934": {
+    "giac_number": "163934",
+    "name": "Jérôme Dossogne",
+    "url": "https://www.giac.org/certified-professional/Jerome-Dossogne/163934",
+    "certifications_count": 31,
+    "certifications": [
+      {
+        "code": "GDAT",
+        "title": "GIAC Defending Advanced Threats (GDAT)",
+        "analyst_number": "3164",
+        "obtained": "2026-09-25",
+        "expiry": "2030-09-30",
+        "slug": "defending-advanced-threats-gdat",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blt47615db9277a52bc/696dfec25d36f600087267db/GDAT.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GCED",
+        "title": "GIAC Certified Enterprise Defender (GCED)",
+        "analyst_number": "5427",
+        "obtained": "2026-08-22",
+        "expiry": "2030-09-30",
+        "slug": "certified-enterprise-defender-gced",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blt5df4b1202a434b8f/696dfee7c113250008ad0d6d/GCED.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GASAE",
+        "title": "GIAC AI Security Automation Engineer (GASAE)",
+        "analyst_number": "92",
+        "obtained": "2026-08-08",
+        "expiry": "2030-09-30",
+        "slug": "ai-security-automation-engineer-gasae",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/bltd5565851ed9dd2dc/6990c37707c0ea000876af84/GIAC_GASAE_600x600.png?width=1200&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GMLE",
+        "title": "GIAC Machine Learning Engineer (GMLE)",
+        "analyst_number": "1268",
+        "obtained": "2026-06-18",
+        "expiry": "2030-09-30",
+        "slug": "machine-learning-engineer-gmle",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blt5b15ab0b808ee9e5/696dfeefc3566f00082d2457/GMLE.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GRTP",
+        "title": "GIAC Red Team Professional (GRTP)",
+        "analyst_number": "928",
+        "obtained": "2026-04-28",
+        "expiry": "2030-09-30",
+        "slug": "red-team-professional-grtp",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/bltdef62f0a187b8f31/696dfeef03b0c100082b0a46/GRTP.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GOAA",
+        "title": "GIAC Offensive AI Analyst (GOAA)",
+        "analyst_number": "48",
+        "obtained": "2026-04-05",
+        "expiry": "2030-09-30",
+        "slug": "offensive-ai-analyst-goaa",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blt92b42289f08ef3b7/696dfeef5d36f600087267df/GOAA.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GCIL",
+        "title": "GIAC Cyber Incident Leader (GCIL)",
+        "analyst_number": "178",
+        "obtained": "2025-09-02",
+        "expiry": "2030-09-30",
+        "slug": "cyber-incident-leader-gcil",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blt2bbd379c6e6808a3/696dfed47a3cd70008c56354/GCIL.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GSTRT",
+        "title": "GIAC Strategic Planning, Policy, and Leadership (GSTRT)",
+        "analyst_number": "3875",
+        "obtained": "2025-08-30",
+        "expiry": "2030-09-30",
+        "slug": "strategic-planning-policy-leadership-gstrt",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/bltd79bf58913ed091e/696dfeeff949960008bfa5ed/GSTRT.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GBFA",
+        "title": "GIAC Battlefield Forensics and Acquisition (GBFA)",
+        "analyst_number": "711",
+        "obtained": "2025-08-24",
+        "expiry": "2030-09-30",
+        "slug": "battlefield-forensics-acquisition-gbfa",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blt0a20c349e113e576/696dfeac6a4a390008c1d59f/GBFA.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GICSP",
+        "title": "Global Industrial Cyber Security Professional Certification (GICSP)",
+        "analyst_number": "6492",
+        "obtained": "2025-06-23",
+        "expiry": "2030-09-30",
+        "slug": "global-industrial-cyber-security-professional-gicsp",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/bltdc49d642275c2c25/696dfeac55e7860008aad03b/GICSP.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GPYC",
+        "title": "GIAC Python Coder (GPYC)",
+        "analyst_number": "2691",
+        "obtained": "2025-03-21",
+        "expiry": "2030-09-30",
+        "slug": "python-coder-gpyc",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blte5559e91a9d17720/696dfeef7d6f880008c582f3/GPYC.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GCPM",
+        "title": "GIAC Certified Project Manager (GCPM)",
+        "analyst_number": "1283",
+        "obtained": "2025-03-12",
+        "expiry": "2030-09-30",
+        "slug": "certified-project-manager-gcpm",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blt69076b79ca1a6fcc/696dfed4156c6f0008819fd1/GCPM.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GSNA",
+        "title": "GIAC Systems and Network Auditor Certification (GSNA)",
+        "analyst_number": "6041",
+        "obtained": "2024-11-10",
+        "expiry": "2030-09-30",
+        "slug": "systems-network-auditor-gsna",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blta7e658f6cd052e6a/696dfec2156c6f0008819fcd/GSNA.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GSOM",
+        "title": "GIAC Security Operations Manager Certification (GSOM)",
+        "analyst_number": "994",
+        "obtained": "2024-10-02",
+        "expiry": "2030-09-30",
+        "slug": "security-operations-manager-gsom",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/bltd528b22b0e266574/696dfee7462bf0000810f671/GSOM.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GISP",
+        "title": "GIAC Information Security Professional Certification (GISP)",
+        "analyst_number": "4263",
+        "obtained": "2024-08-23",
+        "expiry": "2030-09-30",
+        "slug": "information-security-professional-gisp",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blt2d54f47e9b6c287c/696dfec24d142b0008298a58/GISP.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GCCC",
+        "title": "GIAC Critical Controls Certification (GCCC)",
+        "analyst_number": "3218",
+        "obtained": "2024-06-23",
+        "expiry": "2030-09-30",
+        "slug": "critical-controls-certification-gccc",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/bltc5818e4409cb0562/696dfeef41caaf0008808433/GCCC.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GSOC",
+        "title": "GIAC Security Operations Certified (GSOC)",
+        "analyst_number": "945",
+        "obtained": "2024-02-23",
+        "expiry": "2030-09-30",
+        "slug": "security-operations-certified-gsoc",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blt4a50a9e77b80b161/696dfec28fe8b400074feda1/GSOC.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GSLC",
+        "title": "GIAC Security Leadership (GSLC)",
+        "analyst_number": "12754",
+        "obtained": "2023-09-24",
+        "expiry": "2030-09-30",
+        "slug": "security-leadership-gslc",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blt6e7598ad0b94796d/696dfed458af6000080d0e70/GSLC.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GFACT",
+        "title": "GIAC Foundational Cybersecurity Technologies (GFACT)",
+        "analyst_number": "2671",
+        "obtained": "2023-06-11",
+        "expiry": "2030-09-30",
+        "slug": "foundational-cybersecurity-technologies-gfact",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blt1029e6f9b821976b/696dfe73f949960008bfa5d5/GFACT.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GISF",
+        "title": "GIAC Information Security Fundamentals (GISF)",
+        "analyst_number": "6677",
+        "obtained": "2023-06-11",
+        "expiry": "2030-09-30",
+        "slug": "information-security-fundamentals-gisf",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blt74ba1540e9209f09/696dfec27d6f880008c582ef/GISF.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GSEC",
+        "title": "GIAC Security Essentials (GSEC)",
+        "analyst_number": "53564",
+        "obtained": "2023-05-10",
+        "expiry": "2030-09-30",
+        "slug": "security-essentials-gsec",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/bltd6df5cecff430fcc/696dfe74c3566f00082d2451/GSEC.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GCSA",
+        "title": "GIAC Cloud Security Automation (GCSA)",
+        "analyst_number": "1261",
+        "obtained": "2022-11-20",
+        "expiry": "2030-09-30",
+        "slug": "cloud-security-automation-gcsa",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blt2e48c3e890fe68f4/696dfed4d069370008670acc/GCSA.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GCIH",
+        "title": "GIAC Certified Incident Handler (GCIH)",
+        "analyst_number": "43686",
+        "obtained": "2022-09-29",
+        "expiry": "2030-09-30",
+        "slug": "certified-incident-handler-gcih",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/bltd6e1fa951793aed0/696dfed43e5ede0008fc93fc/GCIH.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GCLD",
+        "title": "GIAC Cloud Security Essentials Certification (GCLD)",
+        "analyst_number": "637",
+        "obtained": "2022-05-02",
+        "expiry": "2030-09-30",
+        "slug": "cloud-security-essentials-gcld",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blteb9bb3777c7b4225/696dfe74af2c270008a7c032/GCLD.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GOSI",
+        "title": "GIAC Open Source Intelligence Certification (GOSI)",
+        "analyst_number": "485",
+        "obtained": "2021-12-15",
+        "expiry": "2030-09-30",
+        "slug": "open-source-intelligence-gosi",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blt17b5177e92a73d34/696dfec28fe8b400074feda5/GOSI.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GCPN",
+        "title": "GIAC Cloud Penetration Tester (GCPN)",
+        "analyst_number": "137",
+        "obtained": "2021-06-18",
+        "expiry": "2030-09-30",
+        "slug": "cloud-penetration-tester-gcpn",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/bltf08c20bdba136e60/696dfed4f949960008bfa5e9/GCPN.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GEVA",
+        "title": "GIAC Enterprise Vulnerability Assessor Certification (GEVA)",
+        "analyst_number": "249",
+        "obtained": "2021-04-30",
+        "expiry": "2030-09-30",
+        "slug": "enterprise-vulnerability-assessor-geva",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blta7908500587e6596/69bb25966a3f1786a4c4c347/GEVA-Red-600x600.png?width=1200&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GCFA",
+        "title": "GIAC Certified Forensic Analyst (GCFA)",
+        "analyst_number": "17498",
+        "obtained": "2020-09-15",
+        "expiry": "2030-09-30",
+        "slug": "certified-forensic-analyst-gcfa",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blt9f971855bf02f21e/696dfed4d069370008670ad0/GCFA.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GWAPT",
+        "title": "GIAC Web Application Penetration Tester (GWAPT)",
+        "analyst_number": "8243",
+        "obtained": "2020-07-17",
+        "expiry": "2030-09-30",
+        "slug": "web-application-penetration-tester-gwapt",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blt735630f6f9052dc4/696dfed43e5ede0008fc9404/GWAPT.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GXPN",
+        "title": "GIAC Exploit Researcher and Advanced Penetration Tester (GXPN)",
+        "analyst_number": "1474",
+        "obtained": "2018-03-23",
+        "expiry": "2030-09-30",
+        "slug": "exploit-researcher-advanced-penetration-tester-gxpn",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blt784d19f57b342c05/696dfec26a4a390008c1d5a3/GXPN.png?width=1920&amp;quality=75&amp;format=webp"
+      },
+      {
+        "code": "GPEN",
+        "title": "GIAC Penetration Tester Certification (GPEN)",
+        "analyst_number": "12014",
+        "obtained": "2017-11-07",
+        "expiry": "2030-09-30",
+        "slug": "penetration-tester-gpen",
+        "badge_url": "https://images.contentstack.io/v3/assets/blt0803adf2cfcd8dee/blt82336442feb4f1b9/696dfee77a3cd70008c56358/GPEN.png?width=1920&amp;quality=75&amp;format=webp"
+      }
+    ]
+  },
+  "demo_pentest": {
+    "giac_number": "182901",
+    "name": "Alice Chen",
+    "description": "Senior Penetration Tester & Red Teamer",
+    "certifications_count": 5,
+    "certifications": [
+      {
+        "code": "GPEN",
+        "title": "GIAC Penetration Tester Certification (GPEN)",
+        "slug": "penetration-tester-gpen",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1001"
+      },
+      {
+        "code": "GXPN",
+        "title": "GIAC Exploit Researcher and Advanced Penetration Tester (GXPN)",
+        "slug": "exploit-researcher-advanced-penetration-tester-gxpn",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1002"
+      },
+      {
+        "code": "GWAPT",
+        "title": "GIAC Web Application Penetration Tester (GWAPT)",
+        "slug": "web-application-penetration-tester-gwapt",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1003"
+      },
+      {
+        "code": "GRTP",
+        "title": "GIAC Red Team Professional (GRTP)",
+        "slug": "red-team-professional-grtp",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1004"
+      },
+      {
+        "code": "GDAT",
+        "title": "GIAC Defending Advanced Threats (GDAT)",
+        "slug": "defending-advanced-threats-gdat",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1005"
+      }
+    ]
+  },
+  "demo_dfir": {
+    "giac_number": "194302",
+    "name": "Marcus Vance",
+    "description": "Digital Forensics & Incident Response Lead",
+    "certifications_count": 6,
+    "certifications": [
+      {
+        "code": "GCIH",
+        "title": "GIAC Certified Incident Handler (GCIH)",
+        "slug": "certified-incident-handler-gcih",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1001"
+      },
+      {
+        "code": "GCFA",
+        "title": "GIAC Certified Forensic Analyst (GCFA)",
+        "slug": "certified-forensic-analyst-gcfa",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1002"
+      },
+      {
+        "code": "GCFE",
+        "title": "GIAC Certified Forensic Examiner (GCFE)",
+        "slug": "certified-forensic-examiner-gcfe",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1003"
+      },
+      {
+        "code": "GNFA",
+        "title": "GIAC Network Forensic Analyst (GNFA)",
+        "slug": "network-forensic-analyst-gnfa",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1004"
+      },
+      {
+        "code": "GCFR",
+        "title": "GIAC Cloud Forensics Responder (GCFR)",
+        "slug": "cloud-forensics-responder-gcfr",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1005"
+      },
+      {
+        "code": "GBFA",
+        "title": "GIAC Battlefield Forensics and Acquisition (GBFA)",
+        "slug": "battlefield-forensics-acquisition-gbfa",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1006"
+      }
+    ]
+  },
+  "demo_ciso": {
+    "giac_number": "153210",
+    "name": "Sophia Al-Mansoor",
+    "description": "Chief Information Security Officer & GRC Director",
+    "certifications_count": 6,
+    "certifications": [
+      {
+        "code": "GSLC",
+        "title": "GIAC Security Leadership (GSLC)",
+        "slug": "security-leadership-gslc",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1001"
+      },
+      {
+        "code": "GISP",
+        "title": "GIAC Information Security Professional Certification (GISP)",
+        "slug": "information-security-professional-gisp",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1002"
+      },
+      {
+        "code": "GCPM",
+        "title": "GIAC Certified Project Manager (GCPM)",
+        "slug": "certified-project-manager-gcpm",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1003"
+      },
+      {
+        "code": "GSTRT",
+        "title": "GIAC Strategic Planning, Policy, and Leadership (GSTRT)",
+        "slug": "strategic-planning-policy-leadership-gstrt",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1004"
+      },
+      {
+        "code": "GSNA",
+        "title": "GIAC Systems and Network Auditor Certification (GSNA)",
+        "slug": "systems-network-auditor-gsna",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1005"
+      },
+      {
+        "code": "GCCC",
+        "title": "GIAC Critical Controls Certification (GCCC)",
+        "slug": "critical-controls-certification-gccc",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1006"
+      }
+    ]
+  },
+  "demo_cloud": {
+    "giac_number": "204118",
+    "name": "David Kowalski",
+    "description": "Cloud Security Architect & DevSecOps Engineer",
+    "certifications_count": 5,
+    "certifications": [
+      {
+        "code": "GCLD",
+        "title": "GIAC Cloud Security Essentials Certification (GCLD)",
+        "slug": "cloud-security-essentials-gcld",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1001"
+      },
+      {
+        "code": "GCSA",
+        "title": "GIAC Cloud Security Automation (GCSA)",
+        "slug": "cloud-security-automation-gcsa",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1002"
+      },
+      {
+        "code": "GCPN",
+        "title": "GIAC Cloud Penetration Tester (GCPN)",
+        "slug": "cloud-penetration-tester-gcpn",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1003"
+      },
+      {
+        "code": "GPCS",
+        "title": "GIAC Public Cloud Security (GPCS)",
+        "slug": "public-cloud-security-gpcs",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1004"
+      },
+      {
+        "code": "GCAD",
+        "title": "GIAC Cloud Security Architecture and Design (GCAD)",
+        "slug": "cloud-security-architecture-design-gcad",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1005"
+      }
+    ]
+  },
+  "demo_ai": {
+    "giac_number": "221045",
+    "name": "Elena Rostova",
+    "description": "AI Security Researcher & Machine Learning Engineer",
+    "certifications_count": 5,
+    "certifications": [
+      {
+        "code": "GASAE",
+        "title": "GIAC AI Security Automation Engineer (GASAE)",
+        "slug": "ai-security-automation-engineer-gasae",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1001"
+      },
+      {
+        "code": "GMLE",
+        "title": "GIAC Machine Learning Engineer (GMLE)",
+        "slug": "machine-learning-engineer-gmle",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1002"
+      },
+      {
+        "code": "GOAA",
+        "title": "GIAC Offensive AI Analyst (GOAA)",
+        "slug": "offensive-ai-analyst-goaa",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1003"
+      },
+      {
+        "code": "GAIPT",
+        "title": "GIAC AI Penetration Tester (GAIPT)",
+        "slug": "offensive-ai-penetration-tester-gaipt",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1004"
+      },
+      {
+        "code": "GAIPS",
+        "title": "GIAC AI Platform Security (GAIPS)",
+        "slug": "ai-security-platform-security-gaips",
+        "obtained": "2025-06-15",
+        "expiry": "2029-06-30",
+        "analyst_number": "1005"
+      }
+    ]
+  }
+}

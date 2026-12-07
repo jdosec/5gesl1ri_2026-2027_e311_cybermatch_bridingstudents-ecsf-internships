@@ -1,0 +1,186 @@
+{
+  "ecsf_to_nice": {
+    "@ciso": [
+      "OG-WRL-007",
+      "OG-WRL-014",
+      "OG-WRL-002"
+    ],
+    "@incident-responder": [
+      "PD-WRL-003",
+      "PD-WRL-001"
+    ],
+    "@legal-compliance": [
+      "OG-WRL-006",
+      "OG-WRL-008",
+      "OG-WRL-002"
+    ],
+    "@threat-intel": [
+      "PD-WRL-006",
+      "PD-WRL-005"
+    ],
+    "@architect": [
+      "DD-WRL-001",
+      "DD-WRL-002"
+    ],
+    "@auditor": [
+      "OG-WRL-016",
+      "OG-WRL-012"
+    ],
+    "@educator": [
+      "OG-WRL-005",
+      "OG-WRL-004"
+    ],
+    "@implementer": [
+      "DD-WRL-004",
+      "IO-WRL-006",
+      "DD-WRL-003",
+      "DD-WRL-009"
+    ],
+    "@researcher": [
+      "DD-WRL-008"
+    ],
+    "@risk-manager": [
+      "OG-WRL-017",
+      "OG-WRL-013"
+    ],
+    "@forensics": [
+      "IN-WRL-002",
+      "PD-WRL-002",
+      "IN-WRL-001"
+    ],
+    "@pentester": [
+      "PD-WRL-007",
+      "DD-WRL-005",
+      "DD-WRL-007"
+    ]
+  },
+  "nice_to_ecsf": {
+    "OG-WRL-007": [
+      "@ciso"
+    ],
+    "OG-WRL-014": [
+      "@ciso"
+    ],
+    "OG-WRL-002": [
+      "@ciso",
+      "@legal-compliance"
+    ],
+    "PD-WRL-003": [
+      "@incident-responder"
+    ],
+    "PD-WRL-001": [
+      "@incident-responder"
+    ],
+    "OG-WRL-006": [
+      "@legal-compliance"
+    ],
+    "OG-WRL-008": [
+      "@legal-compliance"
+    ],
+    "PD-WRL-006": [
+      "@threat-intel"
+    ],
+    "PD-WRL-005": [
+      "@threat-intel"
+    ],
+    "DD-WRL-001": [
+      "@architect"
+    ],
+    "DD-WRL-002": [
+      "@architect"
+    ],
+    "OG-WRL-016": [
+      "@auditor"
+    ],
+    "OG-WRL-012": [
+      "@auditor"
+    ],
+    "OG-WRL-005": [
+      "@educator"
+    ],
+    "OG-WRL-004": [
+      "@educator"
+    ],
+    "DD-WRL-004": [
+      "@implementer"
+    ],
+    "IO-WRL-006": [
+      "@implementer"
+    ],
+    "DD-WRL-003": [
+      "@implementer"
+    ],
+    "DD-WRL-009": [
+      "@implementer"
+    ],
+    "DD-WRL-008": [
+      "@researcher"
+    ],
+    "OG-WRL-017": [
+      "@risk-manager"
+    ],
+    "OG-WRL-013": [
+      "@risk-manager"
+    ],
+    "IN-WRL-002": [
+      "@forensics"
+    ],
+    "PD-WRL-002": [
+      "@forensics"
+    ],
+    "IN-WRL-001": [
+      "@forensics"
+    ],
+    "PD-WRL-007": [
+      "@pentester"
+    ],
+    "DD-WRL-005": [
+      "@pentester"
+    ],
+    "DD-WRL-007": [
+      "@pentester"
+    ],
+    "DD-WRL-006": [
+      "@architect"
+    ],
+    "IO-WRL-001": [
+      "@threat-intel"
+    ],
+    "IO-WRL-002": [
+      "@implementer"
+    ],
+    "IO-WRL-003": [
+      "@educator"
+    ],
+    "IO-WRL-004": [
+      "@implementer"
+    ],
+    "IO-WRL-005": [
+      "@implementer"
+    ],
+    "IO-WRL-007": [
+      "@implementer"
+    ],
+    "OG-WRL-001": [
+      "@implementer"
+    ],
+    "OG-WRL-003": [
+      "@ciso"
+    ],
+    "OG-WRL-009": [
+      "@implementer"
+    ],
+    "OG-WRL-010": [
+      "@ciso"
+    ],
+    "OG-WRL-011": [
+      "@ciso"
+    ],
+    "OG-WRL-015": [
+      "@ciso"
+    ],
+    "PD-WRL-004": [
+      "@implementer"
+    ]
+  }
+}
