@@ -269,7 +269,7 @@ Chaque candidat reçoit **jusqu'à 100 compétences LinkedIn** (la limite de Lin
 - **Prouvées, pas déclarées** : le candidat a une compétence si une de ses certifications actives ou un de ses diplômes cochés contient un de ses motifs (ex. « Penetration Testing » : *penetration testing*, *pen testing*, *pentest*…). Le nombre affiché est le nombre de ses documents qui la prouvent.
 - **Du plus spécifique au plus générique** : le vocabulaire (`data/skills.json`, environ 375 libellés LinkedIn tirés des textes GIAC et des diplômes) est trié par rareté avec la formule IDF du moteur, log(1 + N / (documents + 1)) : même principe que le scoring, un terme rare pèse plus. Les outils et techniques précis (Metasploit, Memory Forensics…) viennent d'abord, les compétences générales (« Cybersecurity », « Information Security ») ferment la liste. On coupe à 100.
 - **Moins de 100** si les preuves ne suffisent pas (ex. 5 certifications sans diplôme) : on n'invente rien.
-- Le vocabulaire est construit une fois par `tools/build_skills.js` ; le détail est dans `docs/skills.md`. Les libellés suivent l'orthographe LinkedIn d'après notre connaissance de leur liste (LinkedIn ne la publie pas).
+- Le vocabulaire est construit une fois par `tools/build_skills.js`. Les libellés suivent l'orthographe LinkedIn d'après notre connaissance de leur liste (LinkedIn ne la publie pas).
 
 ---
 
