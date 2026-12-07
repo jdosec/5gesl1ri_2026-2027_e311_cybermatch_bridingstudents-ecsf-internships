@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CyberProfile Profile Template",
+  "description": "Standardized deterministic cyber profile format representing a practitioner across both ENISA ECSF and NIST NICE frameworks.",
+  "type": "object",
+  "profile_metadata": {
+    "profile_id": "CP-163934",
+    "practitioner_name": "Jérôme Dossogne",
+    "giac_analyst_number": "163934",
+    "created_at": "2026-10-28T00:00:00Z",
+    "last_updated": "2026-10-28T22:00:00Z",
+    "primary_ecsf_role": "@incident-responder",
+    "primary_nice_work_role": "PD-WRL-003"
+  },
+  "free_form_description": "Experienced Cybersecurity Specialist and Incident Responder with extensive hands-on expertise in advanced threat defense, digital forensics, reverse engineering, and threat intelligence.",
+  "academic_degrees": [
+    {
+      "degree_id": "m_secuc",
+      "code": "M-SECUC",
+      "title": "Master in Cybersecurity (ULB, UCL, UNamur, HE2B/ESI, HELB, RMA)",
+      "institution": "ULB / UCLouvain / UNamur / HE2B ESI / HELB / RMA",
+      "year_obtained": 2020,
+      "url": "https://www.ulb.be/en/programme/m-secuc#programme"
+    }
+  ],
+  "scoring_summary": {
+    "total_score": 49104,
+    "ecsf_global_coverage_percent": 99,
+    "nice_global_coverage_percent": 94,
+    "total_claims_count": 32
+  },
+  "claims": [
+    {
+      "claim_id": "CLAIM-001",
+      "score": 1580,
+      "support": {
+        "field_type": "certification",
+        "references": {
+          "name": "GIAC Defending Advanced Threats (GDAT)",
+          "code": "GDAT",
+          "url": "https://www.giac.org/certifications/defending-advanced-threats-gdat"
+        },
+        "warrant": {
+          "keywords": [
+            "adversary emulation",
+            "lateral movement",
+            "active directory defense",
+            "command and control",
+            "pass the hash",
+            "endpoint detection",
+            "kerberos attacks"
+          ],
+          "years_of_experience": 5
+        },
+        "description": "Validates ability to detect and mitigate advanced persistent threats, counter adversary tactics across enterprise networks, and defend Windows Active Directory domain environments against multi-stage attacks."
+      },
+      "framework_alignments": {
+        "ecsf": [
+          {
+            "role_id": "@incident-responder",
+            "dimension": "skills",
+            "item_id": "IR-SK-01",
+            "item_title": "Identify, investigate and resolve security breaches and incidents",
+            "points": 45
+          },
+          {
+            "role_id": "@incident-responder",
+            "dimension": "tasks",
+            "item_id": "IR-TK-02",
+            "item_title": "Analyse cyber incidents to identify root causes and vulnerabilities",
+            "points": 50
+          }
+        ],
+        "nice": [
+          {
+            "work_role_id": "PD-WRL-003",
+            "category_id": "PD",
+            "element_type": "task",
+            "element_identifier": "T0161",
+            "text": "Analyze host-based and network-based telemetry to identify adversary activity",
+            "points": 50
+          },
+          {
+            "work_role_id": "PD-WRL-003",
+            "category_id": "PD",
+            "element_type": "skill",
+            "element_identifier": "S0036",
+            "text": "Skill in performing packet-level analysis",
+            "points": 40
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "CLAIM-002",
+      "score": 1420,
+      "support": {
+        "field_type": "certification",
+        "references": {
+          "name": "GIAC Certified Incident Handler (GCIH)",
+          "code": "GCIH",
+          "url": "https://www.giac.org/certifications/certified-incident-handler-gcih"
+        },
+        "warrant": {
+          "keywords": [
+            "incident handling",
+            "containment",
+            "eradication",
+            "root cause analysis",
+            "post-incident report",
+            "forensics triage"
+          ],
+          "years_of_experience": 6
+        },
+        "description": "Demonstrates mastery of the incident response lifecycle, attack techniques, triage, containment strategies, and evidence handling."
+      },
+      "framework_alignments": {
+        "ecsf": [
+          {
+            "role_id": "@incident-responder",
+            "dimension": "tasks",
+            "item_id": "IR-TK-01",
+            "item_title": "Handle and contain security incidents according to operational procedures",
+            "points": 60
+          }
+        ],
+        "nice": [
+          {
+            "work_role_id": "PD-WRL-003",
+            "category_id": "PD",
+            "element_type": "task",
+            "element_identifier": "T0278",
+            "text": "Coordinate incident response activities across organizational stakeholders",
+            "points": 45
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "CLAIM-003",
+      "score": 1250,
+      "support": {
+        "field_type": "academic_degree",
+        "references": {
+          "name": "Master in Cybersecurity (ULB, UCL, UNamur, HE2B/ESI, HELB, RMA)",
+          "code": "M-SECUC",
+          "url": "https://www.ulb.be/en/programme/m-secuc#programme"
+        },
+        "warrant": {
+          "keywords": [
+            "cryptography",
+            "network security",
+            "secure coding",
+            "security governance",
+            "gdpr",
+            "nis2",
+            "reverse engineering",
+            "soc operations"
+          ],
+          "years_of_experience": 2
+        },
+        "description": "Graduated with highest honors from inter-university Master curriculum in cybersecurity covering advanced cryptography, distributed network security, and security management."
+      },
+      "framework_alignments": {
+        "ecsf": [
+          {
+            "role_id": "@ciso",
+            "dimension": "knowledge",
+            "item_id": "CISO-KN-01",
+            "item_title": "Cybersecurity governance, risk management frameworks and standards",
+            "points": 50
+          }
+        ],
+        "nice": [
+          {
+            "work_role_id": "OG-WRL-007",
+            "category_id": "OG",
+            "element_type": "knowledge",
+            "element_identifier": "K0001",
+            "text": "Knowledge of computer networking concepts and protocols",
+            "points": 50
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "CLAIM-004",
+      "score": 2100,
+      "support": {
+        "field_type": "professional_experience",
+        "references": {
+          "name": "Senior Incident Response Consultant",
+          "code": "EXP-IR-SR",
+          "url": "https://example.com/company/verification"
+        },
+        "warrant": {
+          "keywords": [
+            "ransomware negotiation",
+            "csirt team lead",
+            "crisis management",
+            "reverse engineering",
+            "threat hunting"
+          ],
+          "years_of_experience": 4
+        },
+        "description": "Led CSIRT emergency incident response missions for Fortune 500 enterprises, containing ransomware crises and establishing post-breach mitigation plans."
+      },
+      "framework_alignments": {
+        "ecsf": [
+          {
+            "role_id": "@incident-responder",
+            "dimension": "deliverables",
+            "item_id": "IR-DL-01",
+            "item_title": "Incident reports and post-incident review documents",
+            "points": 80
+          }
+        ],
+        "nice": [
+          {
+            "work_role_id": "PD-WRL-003",
+            "category_id": "PD",
+            "element_type": "task",
+            "element_identifier": "T0246",
+            "text": "Perform real-time incident handling procedures",
+            "points": 75
+          }
+        ]
+      }
+    }
+  ],
+  "ecsf_evaluation": {
+    "global_score": 99,
+    "top_roles": [
+      { "id": "@legal-compliance", "title": "Cyber Legal, Policy & Compliance Officer", "score": 100 },
+      { "id": "@auditor", "title": "Cybersecurity Auditor", "score": 100 },
+      { "id": "@incident-responder", "title": "Cyber Incident Responder", "score": 100 },
+      { "id": "@threat-intel", "title": "Cyber Threat Intelligence Specialist", "score": 100 },
+      { "id": "@risk-manager", "title": "Cybersecurity Risk Manager", "score": 100 },
+      { "id": "@ciso", "title": "Chief Information Security Officer (CISO)", "score": 96 }
+    ]
+  },
+  "nice_evaluation": {
+    "global_score": 94,
+    "top_categories": [
+      { "id": "PD", "title": "PROTECTION and DEFENSE", "score": 98 },
+      { "id": "IN", "title": "INVESTIGATION", "score": 96 },
+      { "id": "OG", "title": "OVERSIGHT and GOVERNANCE", "score": 93 },
+      { "id": "IO", "title": "IMPLEMENTATION and OPERATION", "score": 91 },
+      { "id": "DD", "title": "DESIGN and DEVELOPMENT", "score": 90 }
+    ],
+    "top_work_roles": [
+      { "id": "PD-WRL-003", "title": "Incident Response", "score": 100 },
+      { "id": "PD-WRL-006", "title": "Threat Analysis", "score": 99 },
+      { "id": "IN-WRL-002", "title": "Digital Evidence Analysis", "score": 98 },
+      { "id": "OG-WRL-014", "title": "Systems Security Management", "score": 95 },
+      { "id": "DD-WRL-001", "title": "Cybersecurity Architecture", "score": 92 }
+    ]
+  }
+}

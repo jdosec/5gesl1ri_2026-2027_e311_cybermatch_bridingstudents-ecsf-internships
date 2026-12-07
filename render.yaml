@@ -1,0 +1,11 @@
+# Render blueprint: one free Python web service running CyberProfilV2/server.py
+services:
+  - type: web
+    name: cybermatch
+    runtime: python
+    plan: free
+    rootDir: CyberProfilV2
+    buildCommand: ""
+    startCommand: python3 server.py
+    healthCheckPath: /health
+    autoDeploy: true

@@ -1,0 +1,12 @@
+# Notes personnelles (non publiées)
+docs/pitch.md
+docs/changments.md
+docs/notion.md
+docs/V2.md
+
+# Archives locales (zip d'origine, version intermédiaire)
+archive/
+
+# Système
+.DS_Store
+Thumbs.db

@@ -1,0 +1,60 @@
+CANDIDATS DE TEST (hors pool de démo)
+=====================================
+
+Vrais titulaires de certifications GIAC, profils publics de l'annuaire
+https://www.giac.org/certified-professional (vérifiés le 17/11/2026).
+Ce sont des instructeurs et auteurs SANS connus.
+
+UTILISATION
+  1. Lancer l'app : cd CyberProfilV2 && python3 server.py   -> http://localhost:8777
+  2. Page Candidate : taper le NUMÉRO GIAC (plus fiable que le nom), puis "Load".
+  3. Les certifications absentes du catalogue local (GSE, GSP, GX-*, GCUX, GPPA...)
+     sont importées mais désactivées : elles n'ont pas de programme d'examen à analyser.
+
+"Utiles" = certifications présentes dans le catalogue, donc réellement prises en compte.
+Résultats attendus avec les réglages par défaut, sans diplôme coché.
+Offres : DFIR = Senior Incident Responder, Pentest = Junior Pentester (stage),
+         CISO = CISO & GRC Director, OT = OT/ICS Specialist.
+
+
+N° GIAC  Nom               Utiles  Spécialité                      Rôle ECSF n°1 attendu          DFIR  Pentest  CISO  OT
+-------  ----------------  ------  ------------------------------  -----------------------------  ----  -------  ----  ---
+100344   Lenny Zeltser        5    Malware, réponse à incident     Cyber Incident Responder (59)   83     89      24    47
+118313   Chad Tilbury         3    Forensique                      Cyber Incident Responder (43)   68     67       8    12
+111591   Johannes Ullrich     4    Réseau, web, détection          Cyber Incident Responder (53)   52     78      26    66
+105553   Stephen Sims         6    Exploitation, reverse           Cyber Incident Responder (76)   97     95      30    57
+106563   Mark Baggett         8    Pentest, Python                 Penetration Tester (85)         92    100      52    73
+114738   Mick Douglas         6    Pentest, OSINT                  Cyber Incident Responder (72)   82     97      31    65
+111948   Mike Pilkington      9    DFIR, threat intelligence       Cyber Incident Responder (88)   98     95      53    74
+120324   Paul Henry           5    Défense, ICS/OT (GICSP)         Cyber Incident Responder (73)   94     95      39    69
+104775   Kelli Tarala         3    Gouvernance, CIS Controls, droit Cyber Legal & Compliance (41)  33     79      21    29
+109512   Frank Kim            5    Management, leadership (GSLC)   Cyber Incident Responder (65)   89     96      38    47
+129453   Jason Fossen         2    Sécurité Windows                Cyber Incident Responder (23)   17     62       9    25
+106237   Eric Conrad         10    Défense large                   Cyber Incident Responder (95)   98    100      64    79
+123500   Kenneth Hartman     12    Cloud + large                   Cybersecurity Risk Manager (98) 98    100      81    79
+120252   Jeff McJunkin       13    Offensif + défensif             Cyber Incident Responder (103)  98    100      66    82
+108134   Seth Misenar        21    Très large (21 certifs)         Cyber Incident Responder (104) 100    100      95    85
+
+
+SCÉNARIOS DE TEST INTÉRESSANTS
+  - Kelli Tarala (104775) : seule à sortir sur un rôle de gouvernance (Legal &
+    Compliance, puis Auditor), alors que tous les autres sortent sur des rôles
+    techniques. L'outil reconnaît un profil GRC avec seulement 3 certifications.
+  - Mark Baggett (106563) : pentester, sort Penetration Tester n°1.
+  - Jason Fossen (129453) : petit profil (2 certifications), scores bas partout.
+    Bon test pour le plan de formation sur l'offre DFIR.
+  - Chad Tilbury (118313) : 3 certifications seulement mais très ciblées DFIR ;
+    à comparer avec Zeltser.
+  - Seth Misenar (108134) : 21 certifications, sature au-dessus de 100 % comme le
+    profil de référence. Illustre la "profondeur" (preuves redondantes).
+  - Classement : charger 4 ou 5 de ces candidats, puis page Ranking.
+
+LIMITES À CONNAÎTRE
+  - Beaucoup d'instructeurs SANS sortent "Incident Responder" : GCIH et GCIA sont
+    très répandues et couvrent bien ce rôle. C'est cohérent avec leurs preuves,
+    pas un bug.
+  - La recherche par NOM prend le premier résultat de l'annuaire : pour un nom
+    courant ("Robert Lee", "Crowley"...), ce n'est pas forcément la bonne
+    personne. Utiliser le numéro.
+  - Personnes connues absentes de l'annuaire sous leur nom (profil non public
+    ou nom différent) : Ed Skoudis, Jake Williams, Heather Mahalik, Sarah Edwards.
